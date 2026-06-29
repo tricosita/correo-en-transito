@@ -94,7 +94,7 @@ export default function ReversoForm({ postal, savedData, onSave }) {
       onClick={e => e.stopPropagation()}  // evita flip al interactuar con el reverso
     >
       <img
-        src={`/assets/postales/${postal.reverso}`}
+        src={`${import.meta.env.BASE_URL}assets/postales/${postal.reverso}`}
         alt={`Reverso — ${postal.titulo}`}
         className="w-full h-full object-cover select-none"
         draggable={false}

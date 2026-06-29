@@ -9,7 +9,7 @@ function preloadImages() {
   postales.forEach(p => {
     ;[p.anverso, p.reverso].forEach(name => {
       const img = new Image()
-      img.src = `/assets/postales/${name}`
+      img.src = `${import.meta.env.BASE_URL}assets/postales/${name}`
     })
   })
 }

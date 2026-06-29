@@ -15,7 +15,7 @@ export default function PostalCard({ postal, savedData, onSave }) {
         {/* ANVERSO */}
         <div className="flip-card-front">
           <img
-            src={`/assets/postales/${postal.anverso}`}
+            src={`${import.meta.env.BASE_URL}assets/postales/${postal.anverso}`}
             alt={postal.titulo}
             className="w-full h-full object-cover select-none"
             draggable={false}
