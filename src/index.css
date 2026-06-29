@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables ────────────────────────────────────────────────── */
+:root {
+  --color-bg: #0A0A0A;
+  --color-text: #F5F0E8;
+  --color-accent: #00D4FF;
+  --font-hand: 'Caveat', cursive;
+  --font-ui: system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── FLIP CARD ────────────────────────────────────────────────── */
+
+.flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 600ms ease-in-out;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+/* Desactiva pointer-events en la cara oculta */
+.flip-card-back { pointer-events: none; transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-card-back { pointer-events: auto; }
+.flip-card.is-flipped .flip-card-front { pointer-events: none; }
+
+/* ── CAMPOS DE REVERSO ────────────────────────────────────────── */
+
+.campo-reverso {
+  position: absolute;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-hand);
+  /* font-size y line-height se setean inline desde ReversoForm (ResizeObserver) */
+  resize: none;
+  padding: 0 2px;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.01em;
+  scrollbar-width: none;
+}
+.campo-reverso::-webkit-scrollbar { display: none; }
+.campo-reverso::placeholder { transition: opacity 0.15s; }
+.campo-reverso:focus::placeholder { opacity: 0; }
+
+/* Texto claro (sobre reversos oscuros: 2B, 6B, 7B) */
+.campo-dark { color: #F0EDE6; }
+.campo-dark::placeholder { color: rgba(240, 237, 230, 0.4); }
+
+/* Texto oscuro (sobre reversos claros: 1B, 3B, 4B, 5B) */
+.campo-light { color: #1a1a1a; }
+.campo-light::placeholder { color: rgba(26, 26, 26, 0.38); }
+
+/* ── HINT "Hacé click para girar" ────────────────────────────── */
+
+@keyframes hint-fade {
+  0%   { opacity: 0; transform: translateY(4px); }
+  15%  { opacity: 1; transform: translateY(0); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.hint-fade {
+  animation: hint-fade 3.5s ease forwards;
+  pointer-events: none;
+}
+
+/* ── BOTÓN COMPARTIR ─────────────────────────────────────────── */
+
+.share-btn {
+  position: absolute;
+  bottom: 4%;
+  right: 3%;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0;
+}
+.share-btn:hover { background: rgba(0, 212, 255, 0.18); }
+
+/* ── MODAL ───────────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.87);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+/* La postal se dimensiona para caber en pantalla con ratio 4:3 */
+.modal-card-wrap {
+  width: min(92vw, calc(88vh * 4 / 3));
+  aspect-ratio: 4 / 3;
+  position: relative;
+}
+
+/* ── NAV ARROWS ──────────────────────────────────────────────── */
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: rgba(245, 240, 232, 0.55);
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s;
+  z-index: 10;
+}
+.nav-arrow:hover { color: var(--color-text); }
+.nav-arrow-prev { right: calc(100% + 8px); }
+.nav-arrow-next { left: calc(100% + 8px); }
+
+@media (max-width: 600px) {
+  .nav-arrow-prev { right: auto; left: 0; top: auto; bottom: -44px; transform: none; }
+  .nav-arrow-next { left: auto; right: 0; top: auto; bottom: -44px; transform: none; }
+}
+
+/* ── SCROLLBAR GLOBAL ────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(245,240,232,0.15); border-radius: 2px; }
