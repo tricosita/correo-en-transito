@@ -28,14 +28,28 @@ export default function App() {
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--color-bg)' }}>
-      {/* Cabecera mínima */}
-      <header className="px-4 pt-6 pb-2 sm:px-6 sm:pt-8">
-        <h1 className="text-xs tracking-[0.2em] uppercase"
-          style={{ color: 'rgba(245,240,232,0.35)', fontFamily: 'var(--font-ui)' }}>
+      {/* Cabecera */}
+      <header
+        className="px-4 pt-6 pb-3 sm:px-6 sm:pt-8 border-b"
+        style={{ borderColor: 'rgba(0,212,255,0.08)' }}
+      >
+        <h1 style={{
+          fontFamily: 'var(--font-hand)',
+          fontSize: 'clamp(1.25rem, 3.5vw, 1.875rem)',
+          color: 'rgba(245,240,232,0.8)',
+          lineHeight: 1.1,
+          margin: 0,
+        }}>
           Correo en Tránsito
         </h1>
-        <p className="text-[0.65rem] tracking-widest mt-0.5"
-          style={{ color: 'rgba(245,240,232,0.2)', fontFamily: 'var(--font-ui)' }}>
+        <p style={{
+          fontFamily: 'var(--font-ui)',
+          fontSize: '0.7rem',
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          color: 'rgba(245,240,232,0.4)',
+          margin: '0.3rem 0 0',
+        }}>
           Tiempo en Bolsa · Instituto Carlos Pellegrini
         </p>
       </header>

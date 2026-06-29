@@ -57,37 +57,44 @@ export default function PostalModal({ postales, initialIndex, storage, onClose }
       className="modal-overlay"
       onClick={onClose}
     >
-      {/* Contenedor de la postal — detiene propagación para no cerrar al clickear la postal */}
+      {/* Columna: postal + barra de navegación.
+          stopPropagation aquí cubre tanto la carta como los controles. */}
       <div
-        className="modal-card-wrap"
+        className="modal-col"
         onClick={e => e.stopPropagation()}
       >
-        {/* Flecha anterior */}
-        {index > 0 && (
-          <button className="nav-arrow nav-arrow-prev" onClick={prev} aria-label="Postal anterior">
+        {/* La postal con flip — key fuerza remount al cambiar de postal */}
+        <div className="modal-card-wrap">
+          <PostalCard
+            key={postal.id}
+            postal={postal}
+            savedData={storage.get(postal.id)}
+            onSave={storage.save}
+          />
+        </div>
+
+        {/* Barra de navegación: ← 1/7 →
+            visibility (no conditional) mantiene el layout estable en primera/última postal */}
+        <div className="nav-controls">
+          <button
+            className="nav-arrow"
+            onClick={prev}
+            aria-label="Postal anterior"
+            style={{ visibility: index > 0 ? 'visible' : 'hidden' }}
+          >
             <ChevronLeft />
           </button>
-        )}
-
-        {/* La postal con flip — key fuerza remount al cambiar de postal */}
-        <PostalCard
-          key={postal.id}
-          postal={postal}
-          savedData={storage.get(postal.id)}
-          onSave={storage.save}
-        />
-
-        {/* Flecha siguiente */}
-        {index < postales.length - 1 && (
-          <button className="nav-arrow nav-arrow-next" onClick={next} aria-label="Postal siguiente">
+          <span className="nav-counter">
+            {index + 1} / {postales.length}
+          </span>
+          <button
+            className="nav-arrow"
+            onClick={next}
+            aria-label="Postal siguiente"
+            style={{ visibility: index < postales.length - 1 ? 'visible' : 'hidden' }}
+          >
             <ChevronRight />
           </button>
-        )}
-
-        {/* Indicador numérico */}
-        <div className="absolute bottom-[-2rem] left-1/2 -translate-x-1/2 text-xs"
-          style={{ color: 'rgba(245,240,232,0.4)', letterSpacing: '0.1em' }}>
-          {index + 1} / {postales.length}
         </div>
       </div>
 
